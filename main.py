@@ -8,7 +8,7 @@ def main():
     pygame.init()
     pygame.display.set_caption("asteroids-game")
 
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    screen: pygame.Surface = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0
     player = Player(x=SCREEN_WIDTH / 2, y=SCREEN_HEIGHT / 2)
@@ -22,9 +22,11 @@ def main():
 
         screen.fill("black")
         pygame.display.flip()
-        player.draw(screen)
 
         dt = clock.tick(60) / 1000
+
+        player.rotate(dt=dt)
+        player.draw(screen)
 
 
 if __name__ == "__main__":
