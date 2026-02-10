@@ -1,3 +1,4 @@
+from __future__ import annotations
 import pygame
 
 
@@ -14,10 +15,15 @@ class CircleShape(pygame.sprite.Sprite):
         self.velocity: pygame.Vector2 = pygame.Vector2(0, 0)
         self.radius = radius
 
-    def draw(self, screen: pygame.Surface):
-        # must override
+    def draw(self, screen: pygame.Surface) -> None:
+        """Draw the sprite to the screen."""
         pass
 
-    def update(self, dt: float):
-        # must override
+    def update(self, dt: float) -> None:
+        """Update the sprite logic."""
         pass
+
+    def collide_with(self, other: CircleShape) -> bool:
+        """Check collision with another CircleShape."""
+        distance: float = self.position.distance_to(other.position)
+        return distance <= self.radius + other.radius
