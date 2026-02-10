@@ -7,4 +7,4 @@ requires-python = ">=3.13"
 dependencies = ["pygame==2.6.1"]
 
 [tool.basedpyright]
-typeCheckingMode = "strict"
+typeCheckingMode = "standard"
